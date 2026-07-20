@@ -1,0 +1,433 @@
+:root {
+    --primary-pink: #FFB6C1;
+    --dark-pink: #E75480;
+    --light-pink: #FFC0CB;
+    --rose-gold: #B76E79;
+    --cream: #FFF8F0;
+    --text-dark: #4A4A4A;
+    --text-light: #7F7F7F;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #FFF5F7 0%, #F0E6F6 100%);
+    overflow: hidden;
+}
+
+/* ========== ENVELOPE SCREEN ========== */
+.envelope-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #F3E5F5 0%, #FFE4E1 100%);
+    z-index: 100;
+}
+
+.envelope-screen.active {
+    display: flex;
+}
+
+.envelope-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.envelope {
+    cursor: pointer;
+    width: 280px;
+    height: 180px;
+    perspective: 1000px;
+    animation: envelope-float 3s ease-in-out infinite;
+}
+
+@keyframes envelope-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease-out;
+    transform-style: preserve-3d;
+}
+
+.envelope:hover .envelope-wrapper {
+    transform: rotateY(5deg) rotateX(-2deg);
+}
+
+.envelope-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    border: 2px solid #FFB6C1;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: -50px;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom, #FF69B4 0%, #FFB6C1 100%);
+    border-radius: 8px 8px 0 0;
+    clip-path: polygon(0 100%, 50% 0%, 100% 100%);
+    transform-origin: top;
+    transition: all 0.5s ease-out;
+}
+
+.envelope:hover .envelope-flap {
+    transform: rotateX(-30deg);
+}
+
+.envelope-seal {
+    font-size: 3em;
+    font-weight: bold;
+    color: #8B0000;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    filter: drop-shadow(0 2px 4px rgba(139, 0, 0, 0.5));
+    margin-bottom: 10px;
+}
+
+.envelope-text {
+    font-size: 1em;
+    color: white;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.envelope-hint {
+    margin-top: 40px;
+    font-size: 1.1em;
+    color: var(--dark-pink);
+    font-weight: 600;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* ========== INVITATION SCREEN ========== */
+.invitation-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #F3E5F5 0%, #FFE4E1 100%);
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.invitation-screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.invitation-card {
+    max-width: 500px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    animation: cardSlideIn 0.6s ease-out;
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.invitation-header {
+    background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.invitation-header h1 {
+    font-size: 2em;
+    color: white;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+}
+
+.header-subtitle {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+/* Couple Section */
+.couple-section {
+    padding: 30px 20px 20px;
+    text-align: center;
+    border-bottom: 2px solid #FFE4E1;
+}
+
+.couple-title {
+    font-size: 1.8em;
+    color: var(--dark-pink);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Couple Image */
+.couple-image-section {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.couple-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    animation: imageZoomIn 0.6s ease-out;
+}
+
+@keyframes imageZoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Details Section */
+.details-section {
+    padding: 30px 20px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #FFF5F7;
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-pink);
+}
+
+.detail-icon {
+    font-size: 2em;
+    margin-right: 15px;
+    min-width: 50px;
+    text-align: center;
+}
+
+.detail-content {
+    flex: 1;
+}
+
+.detail-label {
+    font-size: 0.9em;
+    color: var(--text-light);
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.detail-value {
+    font-size: 1em;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+/* Countdown Section */
+.countdown-section {
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #FFF5F7 0%, #F0E6F6 100%);
+}
+
+.countdown-section h3 {
+    font-size: 1.3em;
+    color: var(--dark-pink);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.countdown-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.countdown-item {
+    background: white;
+    padding: 15px 10px;
+    border-radius: 12px;
+    border: 2px solid #FFE4E1;
+    animation: countdownBounce 0.5s ease-out;
+}
+
+@keyframes countdownBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.countdown-value {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--dark-pink);
+    display: block;
+    line-height: 1;
+}
+
+.countdown-label {
+    font-size: 0.8em;
+    color: var(--text-light);
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+/* Music Section */
+.music-section {
+    padding: 20px;
+    text-align: center;
+}
+
+.music-button {
+    background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    text-transform: none;
+}
+
+.music-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.music-button:active {
+    transform: translateY(-1px);
+}
+
+.music-button.playing {
+    background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+}
+
+/* Footer */
+.invitation-footer {
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+    text-align: center;
+}
+
+.footer-message {
+    font-size: 1em;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.footer-subtitle {
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+}
+
+/* ========== FALLING FLOWERS ========== */
+.flowers-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.flower {
+    position: fixed;
+    font-size: 1.5em;
+    opacity: 0.8;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% {
+        top: -50px;
+        opacity: 1;
+        transform: translateX(0) rotateZ(0deg);
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        top: 100vh;
+        opacity: 0;
+        transform: translateX(100px) rotateZ(360deg);
+    }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+    .invitation-header h1 {
+        font-size: 1.5em;
+    }
+
+    .couple-title {
+        font-size: 1.4em;
+    }
+
+    .envelope {
+        width: 250px;
+        height: 160px;
+    }
+
+    .countdown-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .invitation-card {
+        margin: 10px;
+    }
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زفاف - إبراهيم وفاطمة</title>
+    <link rel="stylesheet" href="invitation-style.css">
+</head>
+<body>
+    <!-- Envelope Screen -->
+    <div id="envelopeScreen" class="envelope-screen active">
+        <div class="envelope-container">
+            <div class="envelope" onclick="openInvitation()">
+                <div class="envelope-wrapper">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <div class="envelope-seal">IF</div>
+                        <p class="envelope-text">اضغط لفتح</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="envelope-hint">💌 اضغط على الظرف</p>
+    </div>
+
+    <!-- Invitation Screen -->
+    <div id="invitationScreen" class="invitation-screen">
+        <div class="invitation-card">
+            <!-- Header -->
+            <header class="invitation-header">
+                <h1>تشرفنا بدعوتكم</h1>
+                <p class="header-subtitle">لحضور حفل زفاف</p>
+            </header>
+
+            <!-- Couple Names -->
+            <section class="couple-section">
+                <h2 class="couple-title">إبراهيم ❤️ فاطمة</h2>
+            </section>
+
+            <!-- Couple Image -->
+            <section class="couple-image-section">
+                <img id="coupleImage" src="couple.jpg" alt="العروس والعريس" class="couple-image">
+            </section>
+
+            <!-- Event Details -->
+            <section class="details-section">
+                <div class="detail-item">
+                    <span class="detail-icon">📅</span>
+                    <div class="detail-content">
+                        <p class="detail-label">التاريخ</p>
+                        <p class="detail-value">يوم الجمعة - 7 أغسطس 2026</p>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-icon">📍</span>
+                    <div class="detail-content">
+                        <p class="detail-label">المكان</p>
+                        <p class="detail-value">قاعة ريفيرا – المظلات</p>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-icon">⏰</span>
+                    <div class="detail-content">
+                        <p class="detail-label">الوقت</p>
+                        <p class="detail-value">الساعة 7 مساءً</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Countdown Timer -->
+            <section class="countdown-section">
+                <h3>العد التنازلي</h3>
+                <div class="countdown-container">
+                    <div class="countdown-item">
+                        <span id="days" class="countdown-value">0</span>
+                        <p class="countdown-label">يوم</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours" class="countdown-value">0</span>
+                        <p class="countdown-label">ساعة</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes" class="countdown-value">0</span>
+                        <p class="countdown-label">دقيقة</p>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds" class="countdown-value">0</span>
+                        <p class="countdown-label">ثانية</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Music Player -->
+            <section class="music-section">
+                <button id="musicToggle" class="music-button">🎵 شغل الموسيقى</button>
+                <audio id="backgroundMusic" loop>
+                    <source src="wedding-music.mp3" type="audio/mpeg">
+                </audio>
+            </section>
+
+            <!-- Footer Message -->
+            <footer class="invitation-footer">
+                <p class="footer-message">🌹 نتطلع لحضوركم ومشاركتكم هذه الذكرى الغالية 🌹</p>
+                <p class="footer-subtitle">حفظ الله فرحتنا وفرحكم</p>
+            </footer>
+        </div>
+
+        <!-- Falling Flowers -->
+        <div id="flowersContainer" class="flowers-container"></div>
+    </div>
+
+    <script src="invitation-script.js"></script>
+</body>
+</html>
